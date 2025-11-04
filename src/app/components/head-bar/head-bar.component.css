@@ -1,0 +1,9 @@
+.head-bar {
+    padding: 1rem 1.5rem;
+    background-color: green;
+}
+.head-bar h1{
+    color: white;   
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+}

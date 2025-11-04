@@ -1,0 +1,173 @@
+.head-bar {
+    background: linear-gradient(90deg, #2b6cb0, #63b3ed);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    border-bottom: 4px solid rgba(255, 255, 255, 0.08);
+}
+
+.head-bar h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+    .head-bar h1 { font-size: 2rem; }
+}
+/* Form layout */
+.form-container {
+    max-width: 920px;
+    margin: 1.5rem auto;
+    padding: 1.25rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(40, 50, 60, 0.08);
+    border: 1px solid rgba(22, 24, 27, 0.04);
+    box-sizing: border-box;
+}
+
+/* Grid for inputs */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+/* Two column layout on wider screens */
+@media (min-width: 768px) {
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Form group */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+/* Labels */
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* Inputs, selects, textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+    border: 1px solid rgba(20, 23, 28, 0.12);
+    border-radius: 8px;
+    background: #fafafa;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-sizing: border-box;
+    color: #111827;
+}
+
+/* Larger textarea */
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Focus state */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.12);
+    background: #fff;
+}
+
+/* Invalid state helper */
+.form-group.invalid input,
+.form-group.invalid select,
+.form-group.invalid textarea,
+.form-group input.invalid,
+.form-group select.invalid,
+.form-group textarea.invalid {
+    border-color: #ef4444;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.08);
+}
+
+/* Help / error text */
+.form-help {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.form-error {
+    font-size: 0.82rem;
+    color: #ef4444;
+}
+
+/* Actions / buttons */
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+/* Primary button */
+.btn-primary {
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.12);
+}
+
+.btn-primary:hover { transform: translateY(-2px); }
+
+/* Secondary / cancel */
+.btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    color: #0b1220;
+}
+
+.btn-secondary:hover {
+    background: rgba(15, 23, 42, 0.03);
+}
+
+/* Small/full width variations */
+.btn.full {
+    width: 100%;
+}
+
+@media (min-width: 520px) {
+    .btn.full {
+        width: auto;
+    }
+}
+
+/* Compact form styling for use within cards */
+.form-compact .form-group {
+    gap: 0.25rem;
+}
