@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+﻿import { Component } from '@angular/core';
 
 @Component({
+  standalone: true,
   selector: 'app-head-bar',
-  imports: [],
   templateUrl: './head-bar.component.html',
   styleUrl: './head-bar.component.css'
 })

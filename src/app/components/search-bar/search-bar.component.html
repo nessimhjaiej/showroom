@@ -1,20 +1,35 @@
-<div class=" container-fluid header">
-    <div class="input-group input-group-lg">
-    <input (input)="selectAutoList(brand.value)" #brand type="text" class="form-control" placeholder="e.g mercedes" aria-label="Search" />
-    <button (click)="selectAutoList(brand.value)" class="btn btn-primary" type="button" aria-label="Perform search">Search</button>
-</div>
-</div>
-<div class="container">
-    *ngFor="let auto of selectedAutos">{
-    <div class="card" style="width: 18rem;">
-  <img class="card-img-top" src="auto.photo" alt="Card image cap">
-  <div class="card-body">
-    <h5 class="card-title">Card title</h5>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
+﻿<div class="container-fluid header">
+  <div class="input-group input-group-lg search-row">
+    <input [(ngModel)]="brandFilter" (input)="applyFilters()" type="text" class="form-control" placeholder="Brand or model" aria-label="Search" />
+    <button (click)="applyFilters()" class="btn btn-primary" type="button" aria-label="Perform search">Search</button>
+  </div>
+
+  <div class="filters">
+    <div class="filter">
+      <label for="priceFilter">Max price (K)</label>
+      <input id="priceFilter" [(ngModel)]="maxPrice" (input)="applyFilters()" type="number" min="0" class="form-control" placeholder="e.g. 350" />
+    </div>
+    <div class="filter">
+      <label for="availabilityFilter">Min availability</label>
+      <input id="availabilityFilter" [(ngModel)]="minAvailability" (input)="applyFilters()" type="number" min="0" class="form-control" placeholder="e.g. 3" />
+    </div>
+    <div class="filter">
+      <label for="powerFilter">Min power</label>
+      <input id="powerFilter" [(ngModel)]="minPower" (input)="applyFilters()" type="number" min="0" class="form-control" placeholder="e.g. 10" />
+    </div>
   </div>
 </div>
+<div class="cars-container">
+    @for (auto of selectedAutos; track auto.id) {
+        <div class="car-card">
+            <img class="car-image" [src]="auto.photo" alt="{{auto.brand}} {{auto.model}}">
+            <div class="car-info">
+                <h5 class="car-title">{{auto.brand}} - {{auto.model}}</h5>
+                <p class="car-detail">Power: {{auto.power}}</p>
+                <p class="car-detail">Availability: {{auto.availability}} units</p>
+                <p class="car-price">Price: {{auto.price}}K</p>
+                <button class="btn btn-sm btn-primary" (click)="showdetails(auto)">More details</button>
+            </div>
+        </div>
     }
 </div>
-
-   

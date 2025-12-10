@@ -1,9 +1,16 @@
 .head-bar {
     padding: 1rem 1.5rem;
-    background-color: green;
+    background: linear-gradient(120deg, rgba(255, 159, 28, 0.9), rgba(46, 196, 182, 0.9));
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(6px);
 }
+
 .head-bar h1{
-    color: white;   
-    font-family: 'Courier New', Courier, monospace;
+    color: #0a0e16;   
+    font-family: "Space Grotesk", "Public Sans", system-ui, sans-serif;
     text-align: center;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin: 0;
 }

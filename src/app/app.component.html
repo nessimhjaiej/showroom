@@ -1,2 +1,23 @@
-<app-head-bar/>
-<app-search-bar [autos]="autoList"></app-search-bar>
+﻿<app-head-bar></app-head-bar>
+<app-search-bar [autos]="AutoList" (onselectAuto)="selectAuto($event)"></app-search-bar>
+
+@if (selectedAuto) {
+  <section class="details-panel">
+    <div class="details-header">
+      <div>
+        <p class="eyebrow">Selected car</p>
+        <h2>{{ selectedAuto.brand }} - {{ selectedAuto.model }}</h2>
+      </div>
+      <span class="price-tag">{{ selectedAuto.price }}K</span>
+    </div>
+
+    <div class="details-body">
+      <img class="hero" [src]="selectedAuto.photo" alt="{{ selectedAuto.brand }} {{ selectedAuto.model }}">
+      <div class="specs">
+        <p><strong>Power:</strong> {{ selectedAuto.power }}</p>
+        <p><strong>Availability:</strong> {{ selectedAuto.availability }} units</p>
+        <p class="description">{{ selectedAuto.description }}</p>
+      </div>
+    </div>
+  </section>
+}

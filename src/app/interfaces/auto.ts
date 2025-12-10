@@ -1,4 +1,4 @@
-export interface Auto {
+export interface auto {
     id: number ;
     brand: string;
     model: string;
@@ -6,5 +6,6 @@ export interface Auto {
     power: number ;
     photo : string ;
     availability  : number ;
+    description : string ;
 }
 

@@ -90,6 +90,13 @@
             ],
             "scripts": []
           }
+        },
+        "deploy": {
+          "builder": "angular-cli-ghpages:deploy",
+          "options": {
+            "buildTarget": "showroom:build:production",
+            "baseHref": "/showroom/"
+          }
         }
       }
     }
